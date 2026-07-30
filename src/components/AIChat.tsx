@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Send, Loader2 } from "lucide-react";
+import { Send, Loader2, X } from "lucide-react";
 import Scrybe from "./Scrybe";
 
 interface Msg {
@@ -8,7 +8,7 @@ interface Msg {
   content: string;
 }
 
-export default function AIChat() {
+export default function AIChat({ onClose }: { onClose?: () => void }) {
   const [messages, setMessages] = useState<Msg[]>([
     { role: "assistant", content: "Hello! I'm Scrybe. Ask me anything about COGNIFY or about improving your text." },
   ]);
@@ -59,10 +59,15 @@ export default function AIChat() {
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-2.5 border-b border-[var(--hairline)] px-4 py-3">
         <Scrybe size={32} expression="curious" />
-        <div>
+        <div className="flex-1">
           <div className="text-[13px] font-medium text-[var(--ink)]">Scrybe AI</div>
           <div className="mono-label text-[10px] text-[var(--ink-faint)]">reading companion</div>
         </div>
+        {onClose && (
+          <button onClick={onClose} aria-label="Close chat" className="text-[var(--ink-mute)] hover:text-[var(--ink)]">
+            <X size={14} />
+          </button>
+        )}
       </div>
 
       <div ref={listRef} className="scroll-thin flex-1 space-y-3 overflow-y-auto px-3 py-4">

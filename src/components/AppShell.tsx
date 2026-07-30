@@ -2,9 +2,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { Command, PanelLeftClose, PanelLeftOpen, Moon, Sun, MessageCircle } from "lucide-react";
+import { Command, PanelLeftClose, PanelLeftOpen, Moon, Sun, BookOpenText, MessageCircle } from "lucide-react";
 import { NAV } from "./nav";
-import Scrybe from "./Scrybe";
 import AIChat from "./AIChat";
 import { useStore, type Theme } from "@/lib/store";
 import {
@@ -23,6 +22,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
   const markStep = useStore((s) => s.markStep);
   const { palette, setPalette, shortcuts, setShortcuts } = useGlobalHotkeys();
   const [mounted, setMounted] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   useEffect(() => setMounted(true), []);
 
   const cycleTheme = () => {
@@ -34,53 +34,67 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-screen">
       <ThemeSync />
       <div className="flex min-h-screen">
+        {/* LEFT: Navigation sidebar */}
         <aside
           data-motion
           className={cx(
             "sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[var(--hairline)] bg-[var(--cream)] md:flex",
-            collapsed ? "w-[64px]" : "w-[300px]",
+            collapsed ? "w-[64px]" : "w-[240px]",
           )}
         >
-          {collapsed ? (
-            <div className="flex items-center justify-center border-b border-[var(--hairline)] px-4 py-5">
-              <Scrybe size={32} expression="serene" />
+          <Link href="/" className="flex items-center gap-2.5 px-4 py-5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--terracotta)] text-white">
+              <BookOpenText size={15} />
             </div>
-          ) : (
-            <div className="flex items-center gap-2 border-b border-[var(--hairline)] px-3 py-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--terracotta)] text-white">
-                <MessageCircle size={15} />
-              </div>
+            {!collapsed ? (
               <div>
-                <div className="font-mono text-[12px] tracking-[0.22em]">COGNIFY</div>
-                <div className="eyebrow text-[10px] text-[var(--ink-faint)]">ai assistant</div>
+                <div className="font-mono text-[13px] tracking-[0.22em]">COGNIFY</div>
+                <div className="eyebrow text-[var(--ink-faint)]">reading instrument</div>
               </div>
-              <button
-                onClick={() => setSetting("sidebarCollapsed", !collapsed)}
-                className="ml-auto flex h-6 w-6 items-center justify-center rounded text-[var(--ink-faint)] hover:text-[var(--ink)]"
-              >
-                <PanelLeftClose size={14} />
-              </button>
-            </div>
-          )}
-          <div className="flex-1 overflow-hidden">
-            {collapsed ? (
-              <div className="flex flex-col items-center gap-4 pt-6">
-                <Scrybe size={40} expression="curious" />
-                <span className="mono-label text-[10px] text-[var(--ink-faint)]">chat</span>
-                <button
-                  onClick={() => setSetting("sidebarCollapsed", false)}
-                  className="flex items-center justify-center rounded-full border border-[var(--hairline)] p-1.5 text-[var(--ink-faint)] hover:text-[var(--ink)]"
-                >
-                  <PanelLeftOpen size={14} />
-                </button>
+            ) : null}
+          </Link>
+          <nav className="scroll-thin flex-1 overflow-y-auto px-2 pb-4">
+            {NAV.map((group) => (
+              <div key={group.label} className="mb-4">
+                {!collapsed ? <div className="mono-label px-2 py-1.5 text-[var(--ink-faint)]">{group.label}</div> : null}
+                {group.items.map((item) => {
+                  const active = pathname === item.href;
+                  const Icon = item.icon;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      title={collapsed ? item.label : item.note}
+                      data-motion
+                      className={cx(
+                        "group relative flex items-center gap-2.5 rounded-[8px] px-2.5 py-2 text-[13.5px] transition-all",
+                        active
+                          ? "bg-[var(--parchment-raised)] text-[var(--ink)] font-medium shadow-sm"
+                          : "text-[var(--ink-mute)] hover:bg-[var(--parchment-raised)]/60 hover:text-[var(--ink)]",
+                      )}
+                    >
+                      {active ? (
+                        <span className="absolute left-0 top-1/2 h-4 w-[2px] -translate-y-1/2 rounded-full bg-[var(--terracotta)]" />
+                      ) : null}
+                      <Icon size={15} className={cx("shrink-0", active && "text-[var(--terracotta)]")} />
+                      {!collapsed ? <span className="truncate">{item.label}</span> : null}
+                    </Link>
+                  );
+                })}
               </div>
-            ) : (
-              <AIChat />
-            )}
-          </div>
+            ))}
+          </nav>
+          <button
+            onClick={() => setSetting("sidebarCollapsed", !collapsed)}
+            className="flex items-center gap-2 border-t border-[var(--hairline)] px-4 py-3 text-[var(--ink-faint)] hover:text-[var(--ink)]"
+          >
+            {collapsed ? <PanelLeftOpen size={15} /> : <PanelLeftClose size={15} />}
+            {!collapsed ? <span className="mono-label">collapse</span> : null}
+          </button>
         </aside>
 
-        <div className="flex min-w-0 flex-1 flex-col">
+        {/* CENTER: Content */}
+        <div className={cx("flex min-w-0 flex-1 flex-col", chatOpen && "max-w-[calc(100%-320px)]")}>
           <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-[var(--hairline)] bg-[var(--parchment)]/88 px-5 py-2.5 backdrop-blur-lg supports-[backdrop-filter]:bg-[var(--parchment)]/72">
             <Link href="/" className="font-mono text-[13px] tracking-[0.22em] md:hidden">
               COGNIFY
@@ -112,7 +126,20 @@ export default function AppShell({ children }: { children: ReactNode }) {
                 {theme === "dark" ? <Moon size={12} /> : <Sun size={12} />}
                 <span className="hidden sm:inline">{mounted ? THEME_LABEL[theme] : "Ivory"}</span>
               </button>
-
+              <button
+                onClick={() => setChatOpen((v) => !v)}
+                data-motion
+                title="AI chat"
+                className={cx(
+                  "flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px]",
+                  chatOpen
+                    ? "border-[var(--terracotta)] bg-[var(--terracotta-soft)] text-[var(--terracotta-ink)]"
+                    : "border-[var(--hairline)] text-[var(--ink-mute)] hover:border-[var(--terracotta)] hover:text-[var(--terracotta-ink)]",
+                )}
+              >
+                <MessageCircle size={12} />
+                <span className="hidden sm:inline">Chat</span>
+              </button>
             </div>
           </header>
 
@@ -156,6 +183,14 @@ export default function AppShell({ children }: { children: ReactNode }) {
         </div>
       </div>
 
+      {/* RIGHT: AI Chat panel */}
+      {chatOpen ? (
+        <aside className="fixed right-0 top-0 z-50 flex h-full w-[320px] flex-col border-l border-[var(--hairline)] bg-[var(--parchment-raised)] shadow-lg">
+          <div className="flex-1 overflow-hidden">
+            <AIChat onClose={() => setChatOpen(false)} />
+          </div>
+        </aside>
+      ) : null}
       <CommandPalette open={palette} onClose={() => setPalette(false)} />
       <ShortcutsOverlay open={shortcuts} onClose={() => setShortcuts(false)} />
       <OnboardingChecklist />
