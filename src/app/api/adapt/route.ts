@@ -14,7 +14,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Source text is required." }, { status: 400 });
     }
     const controller = new AbortController();
-    req.signal.addEventListener("abort", () => controller.abort());
+    req.signal.addEventListener("abort", () => controller.abort(), { once: true });
     const result = await runOnce(options, controller.signal);
     return NextResponse.json(result);
   } catch (err) {

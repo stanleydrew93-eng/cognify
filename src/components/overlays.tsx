@@ -7,7 +7,7 @@ import { useStore, ONBOARDING_STEPS, type Theme } from "@/lib/store";
 import { NAV } from "./nav";
 import { SHORTCUTS, PROMPTS } from "@/lib/catalog";
 import Scrybe from "./Scrybe";
-import { Button, cx } from "./ui";
+import { cx } from "./ui";
 
 const THEMES: Theme[] = ["light", "sepia", "dark"];
 

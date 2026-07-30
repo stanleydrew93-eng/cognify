@@ -54,4 +54,3 @@ export const NAV: NavGroup[] = [
 ];
 
 export const ALL_ROUTES = NAV.flatMap((g) => g.items);
-export const ICONS = { BookOpen, Brain };

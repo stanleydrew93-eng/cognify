@@ -116,7 +116,6 @@ const MODE_DEFAULT: Record<string, string> = {
   expand: "expansive",
   translate: "worldly",
   ask: "inquisitive",
-  code: "analytical",
 };
 
 /** AI pick → keyword detection → mode default. Never neutral. */

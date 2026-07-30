@@ -11,7 +11,7 @@ export async function POST(req: Request) {
   const options = normalize(body);
   const encoder = new TextEncoder();
   const controller = new AbortController();
-  req.signal.addEventListener("abort", () => controller.abort());
+  req.signal.addEventListener("abort", () => controller.abort(), { once: true });
 
   const stream = new ReadableStream({
     async start(ctl) {

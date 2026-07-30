@@ -6,7 +6,7 @@ export function normalize(body: Partial<AdaptOptions>): AdaptOptions {
   return {
     mode: MODES.includes(body.mode as Mode) ? (body.mode as Mode) : "adapt",
     text: String(body.text ?? "").slice(0, 60000),
-    grade: String(body.grade ?? "g7-8"),
+    grade: String(body.grade ?? "l5"),
     audience: String(body.audience ?? "middle"),
     language: String(body.language ?? "en"),
     lock: (["strict", "balanced", "relaxed"] as const).includes(body.lock as never)

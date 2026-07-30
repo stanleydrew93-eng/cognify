@@ -68,8 +68,7 @@ const SIMPLIFY: [RegExp, string][] = [
   [/\bdiverge from\b/gi, "differ from"],
   [/\blaparoscopic cholecystectomy\b/gi, "keyhole gallbladder surgery"],
   [/\bpurulent\b/gi, "full of pus"],
-  [/\bondansetron\b/gi, "ondansetron"],
-  [/\bacetaminophen\b/gi, "acetaminophen"],
+
   [/\bsovereign(ty)?\b/gi, "self-ruling"],
 ];
 
@@ -173,7 +172,10 @@ export function simulate(o: AdaptOptions): { output: string; note: string; expre
       .sort((a, b) => b.score - a.score)
       .slice(0, keep)
       .sort((a, b) => a.i - b.i);
-    const missingLocks = entities.filter((e) => !ranked.some((r) => r.s.includes(e.value)));
+    const missingLocks = entities.filter((e, i) => {
+      const token = `\u0000L${i}\u0000`;
+      return !ranked.some((r) => r.s.includes(token));
+    });
     body = simplifyText(ranked.map((r) => r.s).join(" "), maxWords, aggressive);
     if (missingLocks.length) {
       const carried = Array.from(new Set(missingLocks.map((m) => m.value))).slice(0, 12);
@@ -236,9 +238,6 @@ export function simulate(o: AdaptOptions): { output: string; note: string; expre
   }
 
   let output = unshield(body, map);
-  if (o.tone && o.tone !== "Neutral") {
-    output = `${output}`;
-  }
   if (o.instructions.trim()) {
     output += `\n\n_Custom instruction acknowledged offline: “${o.instructions.trim()}”. A live model applies these with far more nuance._`;
   }

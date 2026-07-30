@@ -74,15 +74,18 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
     rec.interimResults = false;
     rec.onresult = (e: any) => {
       const t = e.results[0][0].transcript;
-      setInput((prev) => (prev + " " + t).trim());
-      setDraft(mode, (input + " " + t).trim());
+      setInput((prev) => {
+        const next = (prev + " " + t).trim();
+        setDraft(mode, next);
+        return next;
+      });
       setExpr("startled");
     };
     rec.onerror = () => setListening(false);
     rec.onend = () => setListening(false);
     rec.start();
     setListening(true);
-  }, [mode, input, setDraft, setExpr]);
+  }, [mode, setDraft, setExpr]);
 
   useEffect(() => {
     setInput(drafts[mode] ?? "");
@@ -137,6 +140,7 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
       const dec = new TextDecoder();
       let buf = "";
       let acc = "";
+      let lastNote = "";
       for (;;) {
         const { done, value } = await reader.read();
         if (done) break;
@@ -148,14 +152,15 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
           if (!line) continue;
           const msg = JSON.parse(line) as StreamMsg;
           if (msg.type === "meta") {
+            lastNote = msg.note ?? "";
             setTier(msg.tier ?? "");
-            setNote(msg.note ?? "");
+            setNote(lastNote);
             setExpr(msg.tier === "simulation" ? "meticulous" : "energized");
           } else if (msg.type === "delta") {
             acc += msg.value ?? "";
             setOutput(acc);
           } else if (msg.type === "done") {
-            finish(msg.value ?? acc, msg.expression ?? "focused", msg.tier ?? "", msg.note ?? note, msg.warnings ?? []);
+            finish(msg.value ?? acc, msg.expression ?? "focused", msg.tier ?? "", msg.note ?? lastNote, msg.warnings ?? []);
           } else if (msg.type === "error") {
             throw new Error(msg.message ?? "stream error");
           }
@@ -270,7 +275,7 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          mode: "summarize",
+          mode,
           text: kind === "improve" ? defaults.instructions || "Make it clearer." : output,
           grade: defaults.grade,
           audience: defaults.audience,
