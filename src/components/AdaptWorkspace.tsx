@@ -4,9 +4,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
   AlertTriangle, BarChart3, Copy, Download, FileUp, GitCompare, Gauge, Lock,
-  RefreshCw, Save, Share2, Sparkles, Square, Volume2, Wand2, Zap,
+  Mic, RefreshCw, Save, Share2, Sparkles, Square, Volume2, Wand2, Zap,
 } from "lucide-react";
-import { AUDIENCES, GRADE_BANDS, LANGUAGES, MODES, PERSONAS, SAMPLES, TONES } from "@/lib/catalog";
+import { AUDIENCES, LEVELS, LANGUAGES, MODES, PERSONAS, SAMPLES, TONES } from "@/lib/catalog";
 import { LABEL, STRATEGY_COPY, detectEntities, verifyLocks } from "@/lib/locks";
 import { bionicHtml, diffWords, download, escapeHtml, readability, slug, wordCount } from "@/lib/text";
 import { useStore } from "@/lib/store";
@@ -63,6 +63,26 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
   const [exportOpen, setExportOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const outRef = useRef<HTMLDivElement | null>(null);
+  const [listening, setListening] = useState(false);
+
+  const startListening = useCallback(() => {
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) return;
+    const rec = new SR();
+    rec.lang = "en-US";
+    rec.continuous = false;
+    rec.interimResults = false;
+    rec.onresult = (e: any) => {
+      const t = e.results[0][0].transcript;
+      setInput((prev) => (prev + " " + t).trim());
+      setDraft(mode, (input + " " + t).trim());
+      setExpr("startled");
+    };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    rec.start();
+    setListening(true);
+  }, [mode, input, setDraft, setExpr]);
 
   useEffect(() => {
     setInput(drafts[mode] ?? "");
@@ -390,9 +410,9 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
       {/* ================= CONTROLS ================= */}
       <section className="card p-4">
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-          <Field label="reading grade">
+          <Field label="level">
             <Select value={defaults.grade} onChange={(e) => setDefault("grade", e.target.value)}>
-              {GRADE_BANDS.map((g) => (
+              {LEVELS.map((g) => (
                 <option key={g.id} value={g.id}>
                   {g.label}
                 </option>
@@ -504,6 +524,18 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
                 />
               </label>
               <button
+                onClick={startListening}
+                disabled={listening}
+                className={cx(
+                  "mono-label flex items-center gap-1 hover:text-[var(--terracotta-ink)]",
+                  listening ? "text-[var(--terracotta)]" : "text-[var(--ink-faint)]",
+                )}
+                title={listening ? "Listening…" : "Speech to text"}
+              >
+                <Mic size={11} />
+                {listening ? "listening…" : "speak"}
+              </button>
+              <button
                 className="mono-label text-[var(--ink-faint)] hover:text-[var(--terracotta-ink)]"
                 onClick={() => {
                   setInput("");
@@ -515,16 +547,14 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
               </button>
             </div>
           </div>
-          {mode === "ask" ? (
-            <div className="border-b border-[var(--hairline)] px-4 py-2.5">
-              <input
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                placeholder="Ask a question the source can actually answer…"
-                className="w-full bg-transparent text-[14px] outline-none placeholder:text-[var(--ink-faint)]"
-              />
-            </div>
-          ) : null}
+          <div className="border-b border-[var(--hairline)] px-4 py-2.5">
+            <input
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder={mode === "ask" ? "Ask a question the source can actually answer…" : "Special requirements — be specific about what to include or avoid…"}
+              className="w-full bg-transparent text-[14px] outline-none placeholder:text-[var(--ink-faint)]"
+            />
+          </div>
           <textarea
             value={input}
             onChange={(e) => {

@@ -182,7 +182,7 @@ export const useStore = create<Store>()(
       resetSettings: () => set({ settings: DEFAULT_SETTINGS }),
 
       defaults: {
-        grade: "g7-8",
+        grade: "l5",
         audience: "middle",
         language: "en",
         lock: "balanced",
@@ -258,7 +258,7 @@ export const ONBOARDING_STEPS: {
   { key: "visited", title: "Meet the instrument", body: "You are here. That counts.", cta: "Open the dashboard", href: "/", expression: "curious" },
   { key: "ranAdapt", title: "Run one adaptation", body: "Paste anything dense and drop it two grades.", cta: "Go to Adapt", href: "/adapt", expression: "focused" },
   { key: "usedLock", title: "Change a lock strategy", body: "Strict, balanced, relaxed — the locks are the point.", cta: "Try strict lock", href: "/adapt", expression: "guarded" },
-  { key: "triedMode", title: "Try a second mode", body: "Summarize, expand, translate or ask.", cta: "Open the playground", href: "/playground", expression: "expansive" },
+  { key: "triedMode", title: "Try a second mode", body: "Summarize, expand, translate or ask.", cta: "Try Summarize", href: "/summarize", expression: "expansive" },
   { key: "openedPalette", title: "Open the command palette", body: "Press ⌘P. Everything is one keystroke away.", cta: "Show shortcuts", href: "/faq", expression: "energized" },
   { key: "savedSession", title: "Save a session", body: "Sessions live in your browser, nowhere else.", cta: "See sessions", href: "/sessions", expression: "content" },
   { key: "changedTheme", title: "Pick your paper", body: "Ivory, aged sepia, or warm olive-black.", cta: "Open settings", href: "/settings", expression: "radiant" },

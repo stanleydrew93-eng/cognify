@@ -1,13 +1,16 @@
 import type { Mode } from "./types";
 
-export const GRADE_BANDS = [
-  { id: "g1-2", label: "Grade 1–2", hint: "5–7 word sentences, concrete nouns" },
-  { id: "g3-4", label: "Grade 3–4", hint: "One idea per sentence" },
-  { id: "g5-6", label: "Grade 5–6", hint: "Simple clauses, defined terms" },
-  { id: "g7-8", label: "Grade 7–8", hint: "Standard middle-school prose" },
-  { id: "g9-10", label: "Grade 9–10", hint: "Some abstraction allowed" },
-  { id: "g11-12", label: "Grade 11–12", hint: "Analytical register" },
-  { id: "college", label: "College", hint: "Full disciplinary vocabulary" },
+export const LEVELS = [
+  { id: "l1", label: "1 — Early Reader", hint: "One idea per sentence, only the most common words. For beginning readers, young children, or absolute-beginner ESL learners." },
+  { id: "l2", label: "2 — Plain Language", hint: "Jargon stripped, short sentences, everyday vocabulary. For government notices, safety instructions, public-health communication." },
+  { id: "l3", label: "3 — Conversational", hint: "Casual, natural speech rhythm with contractions. For blog posts, social captions, podcast scripts." },
+  { id: "l4", label: "4 — Everyday Professional", hint: "Clear workplace tone, domain terms kept but briefly explained. For internal memos, customer support emails." },
+  { id: "l5", label: "5 — Standard / Neutral", hint: "Balanced general-audience nonfiction — the default register of most published writing." },
+  { id: "l6", label: "6 — Polished Professional", hint: "Precise vocabulary, tighter structure. For reports, cover letters, press releases, executive summaries." },
+  { id: "l7", label: "7 — Formal / Elevated", hint: "Sophisticated vocabulary and more complex sentences. For college application essays, grant letters, policy briefs." },
+  { id: "l8", label: "8 — Scholarly", hint: "Discipline-specific terminology and dense argumentation. For journal articles, graduate coursework." },
+  { id: "l9", label: "9 — Technical / Specialist", hint: "Dense field jargon where precision matters more than accessibility. For legal contracts, engineering specs." },
+  { id: "l10", label: "10 — Maximum Density", hint: "The most compressed, abstract register possible. For theoretical philosophy, regulatory code, patent filings." },
 ] as const;
 
 export const AUDIENCES = [
@@ -59,7 +62,7 @@ export const MODES: {
   blurb: string;
   expression: string;
 }[] = [
-  { id: "adapt", label: "Adapt", route: "/adapt", verb: "Adapt", blurb: "Re-level dense text to a target reading grade.", expression: "focused" },
+  { id: "adapt", label: "Adapt", route: "/adapt", verb: "Adapt", blurb: "Re-level dense text to one of ten precision levels — from Early Reader to Maximum Density.", expression: "focused" },
   { id: "summarize", label: "Summarize", route: "/summarize", verb: "Summarize", blurb: "Compress to roughly one third, keep every locked fact.", expression: "decisive" },
   { id: "expand", label: "Expand", route: "/expand", verb: "Expand", blurb: "Roughly double the length with scaffolding, not filler.", expression: "expansive" },
   { id: "translate", label: "Translate", route: "/translate", verb: "Translate", blurb: "Cross languages while names and numbers stay put.", expression: "worldly" },
@@ -163,7 +166,7 @@ export const SAMPLES: { id: string; label: string; text: string }[] = [
 
 export const SHORTCUTS: { keys: string; label: string; group: string }[] = [
   { keys: "mod+P", label: "Command palette", group: "Global" },
-  { keys: "mod+K", label: "Obsidian focus mode", group: "Global" },
+
   { keys: "mod+/", label: "Keyboard shortcuts", group: "Global" },
   { keys: "?", label: "Keyboard shortcuts", group: "Global" },
   { keys: "mod+Enter", label: "Run adaptation", group: "Workspace" },

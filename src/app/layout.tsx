@@ -16,7 +16,7 @@ const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrai
 export const metadata: Metadata = {
   title: "COGNIFY — a precision reading & writing instrument",
   description:
-    "Simplify dense text to any reading grade while structurally locking every proper noun, number, date, URL, citation and math expression.",
+    "Re-level dense text across 10 precision levels while structurally locking every proper noun, number, date, URL, citation and math expression.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

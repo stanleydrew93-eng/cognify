@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { DEFAULT_SETTINGS, PRESETS, useStore, type Theme } from "@/lib/store";
-import { AUDIENCES, GRADE_BANDS, LANGUAGES, PERSONAS, TONES } from "@/lib/catalog";
+import { AUDIENCES, LEVELS, LANGUAGES, PERSONAS, TONES } from "@/lib/catalog";
 import { STRATEGY_COPY } from "@/lib/locks";
 import { Button, Card, Field, PageHeader, Pill, Select, Slider, Toggle, cx } from "@/components/ui";
 import Scrybe from "@/components/Scrybe";
@@ -123,9 +123,9 @@ export default function SettingsPage() {
 
       <Section n="04" title="Engine defaults">
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <Field label="reading grade">
+          <Field label="level">
             <Select value={defaults.grade} onChange={(e) => setDefault("grade", e.target.value)}>
-              {GRADE_BANDS.map((g) => (
+              {LEVELS.map((g) => (
                 <option key={g.id} value={g.id}>{g.label}</option>
               ))}
             </Select>

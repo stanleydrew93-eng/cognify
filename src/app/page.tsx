@@ -28,17 +28,19 @@ export default function HomePage() {
 
   return (
     <div className="mx-auto max-w-6xl">
-      <section className="grid items-center gap-10 border-b border-[var(--hairline)] pb-12 lg:grid-cols-[1.35fr_1fr]">
+      <section className="grid items-center gap-12 border-b border-[var(--hairline)] pb-16 lg:grid-cols-[1.35fr_1fr]">
         <div>
-          <Eyebrow>§01 — the instrument</Eyebrow>
-          <h1 className="display mt-3 text-[clamp(2.6rem,7vw,5rem)]">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--terracotta)]/30 bg-[var(--terracotta-soft)] px-3 py-1 text-[11px] text-[var(--terracotta-ink)]">
+            Built for the Congressional App Challenge
+          </div>
+          <h1 className="display mt-5 text-[clamp(2.8rem,7vw,5rem)] leading-[0.95]">
             Make hard text
             <br />
             readable. Change
             <br />
-            <span className="text-[var(--terracotta)]">nothing that matters.</span>
+            <span className="text-[var(--terracotta)] italic">nothing that matters.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-[16px] text-[var(--ink-soft)]">
+          <p className="mt-6 max-w-xl text-[16.5px] leading-[1.7] text-[var(--ink-soft)]">
             COGNIFY re-levels dense writing to any reading grade while structurally locking every proper noun,
             number, date, URL, citation marker and math expression. Simplification should never cost you a fact.
           </p>
@@ -48,7 +50,7 @@ export default function HomePage() {
                 Open the workspace
               </Button>
             </Link>
-            <Link href="/playground">
+            <Link href="/adapt">
               <Button>All five modes</Button>
             </Link>
             <Link href="/about">
@@ -63,31 +65,34 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="card relative p-6">
-          <div className="flex items-start gap-4">
-            <Scrybe size={112} expression={mounted ? lastExpression : "focused"} />
+        <div className="card relative overflow-hidden p-6">
+          <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[var(--terracotta-soft)] blur-3xl" />
+          <div className="flex items-start gap-5">
+            <Scrybe size={120} expression={mounted ? lastExpression : "focused"} />
             <div>
-              <div className="mono-label text-[var(--ink-faint)]">scrybe · your companion</div>
-              <p className="mt-1.5 text-[13.5px] text-[var(--ink-soft)]">
+              <div className="eyebrow text-[var(--ink-faint)]">scrybe · your companion</div>
+              <h3 className="display mt-1.5 text-[1.6rem]">Never neutral by accident</h3>
+              <p className="mt-2 text-[13.5px] leading-[1.7] text-[var(--ink-soft)]">
                 Fifty distinct expressions, twenty-three idle animations, and an opinion about your prose. The model
                 picks its own face from the output — it is never neutral by accident.
               </p>
-              <Link href="/expressions" className="mono-label mt-2 inline-block text-[var(--terracotta-ink)]">
-                see all fifty →
+              <Link href="/expressions" className="mono-label mt-3 inline-flex items-center gap-1 text-[var(--terracotta-ink)] hover:gap-1.5">
+                see all fifty ←
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="border-b border-[var(--hairline)] py-12">
+      <section className="border-b border-[var(--hairline)] py-14">
         <Eyebrow>§02 — the lock engine</Eyebrow>
         <h2 className="display mt-2 text-[2rem]">Six things that never move</h2>
-        <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_360px]">
-          <div className="card p-5">
-            <div className="mono-label mb-2 flex items-center gap-1.5 text-[var(--lock)]">
+        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
+          <div className="card overflow-hidden p-0">
+            <div className="mono-label flex items-center gap-1.5 border-b border-[var(--hairline)] bg-[var(--lock-bg)]/30 px-5 py-3 text-[var(--lock)]">
               <Lock size={11} /> live detection on a federal rule
             </div>
+            <div className="p-5">
             <p className="text-[14px] leading-[1.75]">
               {(() => {
                 const out: React.ReactNode[] = [];
@@ -106,7 +111,8 @@ export default function HomePage() {
               })()}
             </p>
           </div>
-          <div className="space-y-3">
+        </div>
+        <div className="space-y-3">
             <Card>
               <div className="mono-label text-[var(--ink-faint)]">detected in this passage</div>
               <ul className="mt-2 space-y-1 text-[13px]">
@@ -133,54 +139,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-[var(--hairline)] py-12">
-        <Eyebrow>§03 — five ways to work</Eyebrow>
-        <h2 className="display mt-2 text-[2rem]">One surface, five instruments</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="border-b border-[var(--hairline)] py-14">
+        <Eyebrow>§03 — five instruments</Eyebrow>
+        <h2 className="display mt-2 text-[2rem]">One surface, five ways to work</h2>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {MODES.map((m) => (
-            <Link key={m.id} href={m.route} className="card group p-5 hover:border-[var(--terracotta)]" data-motion>
+            <Link key={m.id} href={m.route} className="card group relative overflow-hidden p-6 hover:border-[var(--terracotta)]" data-motion>
+              <div className="absolute right-0 top-0 h-20 w-20 rounded-full bg-[var(--terracotta)]/5 blur-2xl transition-all duration-300 group-hover:scale-150" />
               <div className="flex items-start justify-between">
                 <div>
-                  <div className="mono-label text-[var(--ink-faint)]">{m.id}</div>
-                  <div className="display mt-1 text-[1.5rem]">{m.label}</div>
+                  <div className="eyebrow text-[var(--ink-faint)]">{m.id}</div>
+                  <div className="display mt-1.5 text-[1.5rem]">{m.label}</div>
                 </div>
-                <Scrybe size={54} expression={m.expression} />
+                <Scrybe size={52} expression={m.expression} />
               </div>
-              <p className="mt-2 text-[13px] text-[var(--ink-mute)]">{m.blurb}</p>
-              <span className="mono-label mt-3 inline-block text-[var(--terracotta-ink)] opacity-0 group-hover:opacity-100">
-                open →
-              </span>
+              <p className="mt-3 text-[13px] leading-[1.65] text-[var(--ink-mute)]">{m.blurb}</p>
+              <div className="mt-4 flex items-center gap-1 text-[12px] font-medium text-[var(--terracotta-ink)] opacity-0 transition-all group-hover:opacity-100 group-hover:translate-x-1">
+                open mode →
+              </div>
             </Link>
           ))}
-          <Link href="/explain-code" className="card group p-5 hover:border-[var(--terracotta)]" data-motion>
-            <div className="mono-label text-[var(--ink-faint)]">bonus</div>
-            <div className="display mt-1 text-[1.5rem]">Explain code</div>
-            <p className="mt-2 text-[13px] text-[var(--ink-mute)]">
+          <Link href="/explain-code" className="card group relative overflow-hidden p-6 hover:border-[var(--terracotta)]" data-motion>
+            <div className="absolute right-0 top-0 h-20 w-20 rounded-full bg-[var(--terracotta)]/5 blur-2xl transition-all duration-300 group-hover:scale-150" />
+            <div className="eyebrow text-[var(--ink-faint)]">bonus</div>
+            <div className="display mt-1.5 text-[1.5rem]">Explain code</div>
+            <p className="mt-3 text-[13px] leading-[1.65] text-[var(--ink-mute)]">
               Streaming markdown walkthroughs. Identifiers are locked like proper nouns.
             </p>
           </Link>
         </div>
       </section>
 
-      <section className="py-12">
+      <section className="py-14">
         <Eyebrow>§04 — recent</Eyebrow>
         <h2 className="display mt-2 text-[2rem]">What you did last</h2>
         {mounted && history.length ? (
-          <div className="mt-5 divide-y divide-[var(--hairline)] card p-0">
+          <div className="mt-5 divide-y divide-[var(--hairline)] card overflow-hidden p-0">
             {history.slice(0, 6).map((h) => (
-              <div key={h.id} className="flex flex-wrap items-center gap-3 px-4 py-3 text-[13px]">
-                <span className="mono-label w-20 text-[var(--terracotta-ink)]">{h.mode}</span>
+              <div key={h.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5 text-[13px] transition-colors hover:bg-[var(--cream)]">
+                <span className="eyebrow w-20 text-[var(--terracotta-ink)]">{h.mode}</span>
                 <span className="min-w-0 flex-1 truncate text-[var(--ink-soft)]">{h.preview}</span>
                 <span className="font-mono text-[11px] text-[var(--ink-faint)]">
-                  {h.inWords}w → {h.outWords}w · {h.integrity}% locks
+                  {h.inWords}w → {h.outWords}w · {h.integrity}% integrity
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <p className="mt-4 text-[14px] text-[var(--ink-mute)]">
-            Nothing yet. Everything you run is stored only in this browser — clear site data and it is genuinely gone.
-          </p>
+          <div className="card mt-5 p-8 text-center">
+            <Scrybe size={80} expression="curious" />
+            <p className="mt-4 text-[14px] text-[var(--ink-mute)]">
+              Nothing yet. Everything you run is stored only in this browser — clear site data and it is genuinely gone.
+            </p>
+          </div>
         )}
       </section>
     </div>

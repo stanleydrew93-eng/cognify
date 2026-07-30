@@ -1,5 +1,5 @@
 import { detectEntities, shield, unshield } from "./locks";
-import { GRADE_BANDS, LANGUAGES } from "./catalog";
+import { LEVELS, LANGUAGES } from "./catalog";
 import { sentences, words } from "./text";
 import type { AdaptOptions } from "./types";
 
@@ -82,14 +82,17 @@ const HEDGES = [
   /\bto some extent,?\b/gi,
 ];
 
-const GRADE_TARGET: Record<string, number> = {
-  "g1-2": 7,
-  "g3-4": 10,
-  "g5-6": 13,
-  "g7-8": 16,
-  "g9-10": 20,
-  "g11-12": 24,
-  college: 30,
+const LEVEL_TARGET: Record<string, number> = {
+  l1: 6,
+  l2: 10,
+  l3: 14,
+  l4: 16,
+  l5: 18,
+  l6: 20,
+  l7: 24,
+  l8: 28,
+  l9: 32,
+  l10: 36,
 };
 
 const PHRASEBOOK: Record<string, Record<string, string>> = {
@@ -157,7 +160,7 @@ function scoreSentence(s: string, i: number, total: number) {
 export function simulate(o: AdaptOptions): { output: string; note: string; expression: string } {
   const entities = detectEntities(o.text);
   const { shielded, map } = shield(o.text, entities);
-  const maxWords = GRADE_TARGET[o.grade] ?? 18;
+  const maxWords = LEVEL_TARGET[o.grade] ?? 18;
   const aggressive = maxWords <= 13;
   let body = "";
   let expression = "focused";
@@ -222,7 +225,6 @@ export function simulate(o: AdaptOptions): { output: string; note: string; expre
       expression = "inquisitive";
     }
   } else {
-    const grade = GRADE_BANDS.find((g) => g.id === o.grade);
     body = simplifyText(shielded, maxWords, aggressive);
     if (maxWords <= 10) {
       body = sentences(body)
@@ -230,7 +232,6 @@ export function simulate(o: AdaptOptions): { output: string; note: string; expre
         .join("\n");
       body = `**Here is the short version.**\n\n${body}`;
     }
-    if (grade && maxWords >= 20) body = body;
     expression = aggressive ? "tender" : "focused";
   }
 

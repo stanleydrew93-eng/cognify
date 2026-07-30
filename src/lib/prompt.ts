@@ -1,4 +1,4 @@
-import { AUDIENCES, GRADE_BANDS, LANGUAGES, PERSONAS } from "./catalog";
+import { AUDIENCES, LEVELS, LANGUAGES, PERSONAS } from "./catalog";
 import { detectEntities, lockPromptClause } from "./locks";
 import { EXPRESSION_IDS } from "./expressions";
 import type { AdaptOptions } from "./types";
@@ -17,7 +17,7 @@ const MODE_DIRECTIVE: Record<string, string> = {
 };
 
 export function buildSystemPrompt(o: AdaptOptions): string {
-  const grade = GRADE_BANDS.find((g) => g.id === o.grade);
+  const grade = LEVELS.find((g) => g.id === o.grade);
   const audience = AUDIENCES.find((a) => a.id === o.audience);
   const persona = PERSONAS.find((p) => p.id === o.persona);
   const language = LANGUAGES.find((l) => l.id === o.language);
@@ -29,7 +29,7 @@ export function buildSystemPrompt(o: AdaptOptions): string {
     "",
     MODE_DIRECTIVE[o.mode] ?? MODE_DIRECTIVE.adapt,
     "",
-    `TARGET READING GRADE: ${grade?.label ?? o.grade} — ${grade?.hint ?? ""}`,
+    `LEVEL: ${grade?.label ?? o.grade} — ${grade?.hint ?? ""}`,
     `TARGET AUDIENCE: ${audience?.label ?? o.audience} (${audience?.note ?? ""})`,
     `OUTPUT LANGUAGE: ${language?.label ?? "English"}`,
     `TONE: ${o.tone}`,
@@ -49,10 +49,12 @@ export function buildSystemPrompt(o: AdaptOptions): string {
 }
 
 export function buildUserPrompt(o: AdaptOptions): string {
-  if (o.mode === "ask") {
-    return `SOURCE:\n"""\n${o.text}\n"""\n\nQUESTION: ${o.question ?? "Summarize the central claim."}`;
+  const extra = o.question?.trim();
+  const parts = [`SOURCE:\n"""\n${o.text}\n"""`];
+  if (extra) {
+    parts.push(o.mode === "ask" ? `QUESTION: ${extra}` : `SPECIAL REQUIREMENTS: ${extra}`);
   }
-  return `SOURCE:\n"""\n${o.text}\n"""`;
+  return parts.join("\n\n");
 }
 
 const EXPR_RE = /<<\s*EXPRESSION\s*:\s*([a-zA-Z_-]+)\s*>>/i;

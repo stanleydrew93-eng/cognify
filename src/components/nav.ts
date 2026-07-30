@@ -1,6 +1,6 @@
 import {
   BookOpen, Braces, Brain, Compass, FileText, Gauge, HelpCircle, History,
-  Info, Languages, Layers, Library, MessageCircleQuestion, Minimize2,
+  Info, Languages, Library, MessageCircleQuestion, Minimize2,
   Settings as SettingsIcon, Smile, Sparkles, SlidersHorizontal,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -22,8 +22,7 @@ export const NAV: NavGroup[] = [
     label: "Read & Write",
     items: [
       { href: "/", label: "Home", icon: Compass, note: "Dashboard and quick start" },
-      { href: "/playground", label: "Playground", icon: Layers, note: "All five modes as tabs" },
-      { href: "/adapt", label: "Adapt", icon: SlidersHorizontal, note: "Re-level to a reading grade" },
+      { href: "/adapt", label: "Adapt", icon: SlidersHorizontal, note: "Re-level text across 10 precision levels" },
       { href: "/summarize", label: "Summarize", icon: Minimize2, note: "Compress to one third" },
       { href: "/expand", label: "Expand", icon: Sparkles, note: "Double the length with scaffolding" },
       { href: "/translate", label: "Translate", icon: Languages, note: "Six languages, locks intact" },

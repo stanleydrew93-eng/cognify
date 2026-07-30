@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui";
 export default function Page() {
   return (
     <div className="mx-auto max-w-6xl">
-      <PageHeader index="05" title="Adapt" lede="Re-level dense prose to a target reading grade. Seven grade bands, thirteen audiences, and a lock engine that refuses to let a number drift." />
+      <PageHeader index="05" title="Adapt" lede="Re-level dense prose to one of ten precision levels — from Early Reader to Maximum Density. Every locked token stays exactly where it is." />
       <AdaptWorkspace mode="adapt" />
     </div>
   );

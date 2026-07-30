@@ -83,8 +83,8 @@ export default function AboutPage() {
             JetBrains Mono.
           </p>
           <div className="mt-3 flex gap-2">
-            <Link href="/playground">
-              <Button size="sm">Open the playground</Button>
+            <Link href="/adapt">
+              <Button size="sm">Open the workspace</Button>
             </Link>
             <Link href="/faq">
               <Button size="sm" variant="ghost">
@@ -108,7 +108,7 @@ export default function AboutPage() {
               <Scrybe size={120} expression="dazzled" />
               <p className="max-w-sm text-[13.5px] text-[var(--ink-soft)]">
                 The demo reel ships with the submission build. Until then: paste a federal rule into Adapt, drop it to
-                grade 5, and watch the locked tokens stay exactly where they were.
+                level 2 (Plain Language), and watch the locked tokens stay exactly where they were.
               </p>
               <Link href="/adapt">
                 <Button size="sm" variant="primary">

@@ -14,7 +14,6 @@ const THEMES: Theme[] = ["light", "sepia", "dark"];
 export function useGlobalHotkeys() {
   const [palette, setPalette] = useState(false);
   const [shortcuts, setShortcuts] = useState(false);
-  const [focus, setFocus] = useState(false);
   const settings = useStore((s) => s.settings);
   const setSetting = useStore((s) => s.setSetting);
   const markStep = useStore((s) => s.markStep);
@@ -28,9 +27,6 @@ export function useGlobalHotkeys() {
         e.preventDefault();
         setPalette((v) => !v);
         markStep("openedPalette");
-      } else if (mod && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setFocus((v) => !v);
       } else if ((mod && e.key === "/") || (!typing && e.key === "?")) {
         e.preventDefault();
         setShortcuts((v) => !v);
@@ -42,14 +38,13 @@ export function useGlobalHotkeys() {
       } else if (e.key === "Escape") {
         setPalette(false);
         setShortcuts(false);
-        setFocus(false);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [settings.theme, setSetting, markStep]);
 
-  return { palette, setPalette, shortcuts, setShortcuts, focus, setFocus };
+  return { palette, setPalette, shortcuts, setShortcuts };
 }
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -177,32 +172,6 @@ export function ShortcutsOverlay({ open, onClose }: { open: boolean; onClose: ()
   );
 }
 
-export function ObsidianFocus({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const versions = useStore((s) => s.versions);
-  const latest = versions[0];
-  if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-[85] overflow-y-auto bg-[var(--parchment)]">
-      <div className="mx-auto max-w-[62ch] px-6 py-20">
-        <div className="mb-8 flex items-center justify-between">
-          <div className="eyebrow">obsidian focus · ⌘K to exit</div>
-          <button onClick={onClose} className="text-[var(--ink-mute)] hover:text-[var(--ink)]" aria-label="Exit focus">
-            <X size={16} />
-          </button>
-        </div>
-        {latest ? (
-          <article className="prose-read whitespace-pre-wrap text-[19px] leading-[1.85] font-[var(--font-serif)]">
-            {latest.output}
-          </article>
-        ) : (
-          <p className="text-[var(--ink-mute)]">
-            Nothing adapted yet. Run something in the workspace and it will appear here, alone, with nothing else on the page.
-          </p>
-        )}
-      </div>
-    </div>
-  );
-}
 
 export function OnboardingChecklist() {
   const onboarding = useStore((s) => s.onboarding);
