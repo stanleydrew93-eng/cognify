@@ -4,7 +4,7 @@ import { RotateCcw } from "lucide-react";
 import { DEFAULT_SETTINGS, PRESETS, useStore, type Theme } from "@/lib/store";
 import { AUDIENCES, LEVELS, LANGUAGES, PERSONAS, TONES } from "@/lib/catalog";
 import { STRATEGY_COPY } from "@/lib/locks";
-import { Button, Card, Field, PageHeader, Pill, Select, Slider, Toggle, cx } from "@/components/ui";
+import { Button, Card, Field, PageHeader, Pill, Select, SelectWithOther, Slider, Toggle, cx } from "@/components/ui";
 import Scrybe from "@/components/Scrybe";
 import type { LockStrategy } from "@/lib/types";
 
@@ -131,32 +131,36 @@ export default function SettingsPage() {
             </Select>
           </Field>
           <Field label="audience">
-            <Select value={defaults.audience} onChange={(e) => setDefault("audience", e.target.value)}>
-              {AUDIENCES.map((a) => (
-                <option key={a.id} value={a.id}>{a.label}</option>
-              ))}
-            </Select>
+            <SelectWithOther
+              value={defaults.audience}
+              onChange={(v) => setDefault("audience", v)}
+              options={AUDIENCES.map((a) => ({ id: a.id, label: a.label }))}
+              placeholder="Type a custom audience…"
+            />
           </Field>
           <Field label="language">
-            <Select value={defaults.language} onChange={(e) => setDefault("language", e.target.value)}>
-              {LANGUAGES.map((l) => (
-                <option key={l.id} value={l.id}>{l.label}</option>
-              ))}
-            </Select>
+            <SelectWithOther
+              value={defaults.language}
+              onChange={(v) => setDefault("language", v)}
+              options={LANGUAGES.map((l) => ({ id: l.id, label: l.label }))}
+              placeholder="Type a custom language…"
+            />
           </Field>
           <Field label="tone">
-            <Select value={defaults.tone} onChange={(e) => setDefault("tone", e.target.value)}>
-              {TONES.map((t) => (
-                <option key={t} value={t}>{t}</option>
-              ))}
-            </Select>
+            <SelectWithOther
+              value={defaults.tone}
+              onChange={(v) => setDefault("tone", v)}
+              options={TONES.map((t) => ({ id: t, label: t }))}
+              placeholder="Type a custom tone…"
+            />
           </Field>
           <Field label="persona">
-            <Select value={defaults.persona} onChange={(e) => setDefault("persona", e.target.value)}>
-              {PERSONAS.map((p) => (
-                <option key={p.id} value={p.id}>{p.label}</option>
-              ))}
-            </Select>
+            <SelectWithOther
+              value={defaults.persona}
+              onChange={(v) => setDefault("persona", v)}
+              options={PERSONAS.map((p) => ({ id: p.id, label: p.label }))}
+              placeholder="Type a custom persona…"
+            />
           </Field>
           <Field label="streaming">
             <div className="pt-1">

@@ -7,13 +7,14 @@ import {
   Mic, RefreshCw, Save, Share2, Sparkles, Square, Volume2, Wand2, Zap,
 } from "lucide-react";
 import { AUDIENCES, LEVELS, LANGUAGES, MODES, PERSONAS, SAMPLES, TONES } from "@/lib/catalog";
+
 import { LABEL, STRATEGY_COPY, detectEntities, verifyLocks } from "@/lib/locks";
 import { bionicHtml, diffWords, download, escapeHtml, readability, slug, wordCount } from "@/lib/text";
 import { useStore } from "@/lib/store";
 import type { LockStrategy, Mode } from "@/lib/types";
 import Scrybe from "./Scrybe";
 import RsvpModal from "./RsvpModal";
-import { Button, Eyebrow, Field, Pill, Select, cx } from "./ui";
+import { Button, Eyebrow, Field, Pill, Select, SelectWithOther, cx } from "./ui";
 import { getExpression } from "@/lib/expressions";
 
 interface StreamMsg {
@@ -425,31 +426,28 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
             </Select>
           </Field>
           <Field label="audience">
-            <Select value={defaults.audience} onChange={(e) => setDefault("audience", e.target.value)}>
-              {AUDIENCES.map((a) => (
-                <option key={a.id} value={a.id}>
-                  {a.label}
-                </option>
-              ))}
-            </Select>
+            <SelectWithOther
+              value={defaults.audience}
+              onChange={(v) => setDefault("audience", v)}
+              options={AUDIENCES.map((a) => ({ id: a.id, label: a.label }))}
+              placeholder="Type a custom audience…"
+            />
           </Field>
           <Field label={mode === "translate" ? "target language" : "output language"}>
-            <Select value={defaults.language} onChange={(e) => setDefault("language", e.target.value)}>
-              {LANGUAGES.map((l) => (
-                <option key={l.id} value={l.id}>
-                  {l.label}
-                </option>
-              ))}
-            </Select>
+            <SelectWithOther
+              value={defaults.language}
+              onChange={(v) => setDefault("language", v)}
+              options={LANGUAGES.map((l) => ({ id: l.id, label: l.label }))}
+              placeholder="Type a custom language…"
+            />
           </Field>
           <Field label="tone">
-            <Select value={defaults.tone} onChange={(e) => setDefault("tone", e.target.value)}>
-              {TONES.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </Select>
+            <SelectWithOther
+              value={defaults.tone}
+              onChange={(v) => setDefault("tone", v)}
+              options={TONES.map((t) => ({ id: t, label: t }))}
+              placeholder="Type a custom tone…"
+            />
           </Field>
         </div>
 
@@ -475,13 +473,12 @@ export default function AdaptWorkspace({ mode, compact = false }: { mode: Mode; 
 
         <div className="mt-4 grid gap-3 md:grid-cols-[220px_1fr]">
           <Field label="persona">
-            <Select value={defaults.persona} onChange={(e) => setDefault("persona", e.target.value)}>
-              {PERSONAS.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.label}
-                </option>
-              ))}
-            </Select>
+            <SelectWithOther
+              value={defaults.persona}
+              onChange={(v) => setDefault("persona", v)}
+              options={PERSONAS.map((p) => ({ id: p.id, label: p.label }))}
+              placeholder="Type a custom persona…"
+            />
           </Field>
           <Field label="custom instructions">
             <div className="relative">

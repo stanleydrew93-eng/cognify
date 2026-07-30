@@ -90,6 +90,47 @@ export function Select({ className, ...rest }: SelectHTMLAttributes<HTMLSelectEl
   );
 }
 
+export function SelectWithOther({
+  value,
+  onChange,
+  options,
+  placeholder,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  options: { id: string; label: string }[];
+  placeholder?: string;
+}) {
+  const knownIds = new Set(options.map((o) => o.id));
+  const isCustom = !knownIds.has(value);
+  return (
+    <div className="space-y-1.5">
+      <select
+        value={isCustom ? "__other__" : value}
+        onChange={(e) => {
+          if (e.target.value !== "__other__") onChange(e.target.value);
+        }}
+        className="ctl w-full appearance-none px-2.5 py-1.5 text-[13.5px] hover:border-[var(--terracotta)] cursor-pointer"
+      >
+        {options.map((o) => (
+          <option key={o.id} value={o.id}>{o.label}</option>
+        ))}
+        <option value="__other__">Other…</option>
+      </select>
+      {isCustom && (
+        <input
+          type="text"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          placeholder={placeholder ?? "Type a custom value…"}
+          className="ctl w-full px-2.5 py-1.5 text-[13.5px] outline-none"
+          autoFocus
+        />
+      )}
+    </div>
+  );
+}
+
 export function Pill({
   active,
   children,
